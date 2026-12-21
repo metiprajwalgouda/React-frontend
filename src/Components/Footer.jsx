@@ -19,10 +19,25 @@ function Footer() {
                 <Link to="/">Home</Link>
               </li>
               <li>
+                <Link to="/shop">Shop</Link>
+              </li>
+              <li>
+                <Link to="/orders">Orders</Link>
+              </li>
+              <li>
+                <Link to="/profile">Profile</Link>
+              </li>
+              <li>
                 <Link to="/faqs">FAQs</Link>
               </li>
               <li>
                 <Link to="/terms">Terms</Link>
+              </li>
+              <li>
+                <Link to="/privacy">Privacy</Link>
+              </li>
+              <li>
+                <Link to="/returns">Returns</Link>
               </li>
               <li>
                 <Link to="/contact">Contact</Link>

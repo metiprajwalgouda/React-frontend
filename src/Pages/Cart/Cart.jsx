@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useBag } from "../../Context/BagContext";
 
 function Cart() {
-  const { bag, updateQty, removeItem, clearBag, showToast } = useBag();
+  const navigate = useNavigate();
+  const { bag, updateQty, removeItem } = useBag();
   const [removingIds, setRemovingIds] = useState([]);
-  const [placingOrder, setPlacingOrder] = useState(false);
 
   useEffect(() => {
     document.title = "PopTech — Your bag";
@@ -24,13 +24,8 @@ function Cart() {
   };
 
   const handleCheckout = () => {
-    if (!bag.length || placingOrder) return;
-    setPlacingOrder(true);
-    setTimeout(() => {
-      clearBag();
-      setPlacingOrder(false);
-      showToast("Prototype order placed! Thank you for shopping with PopTech.");
-    }, 650);
+    if (!bag.length) return;
+    navigate("/checkout");
   };
 
   return (
@@ -154,12 +149,12 @@ function Cart() {
 
                 <button
                   id="checkout-btn"
-                  className={`btn btn-dark w-100${placingOrder ? " is-loading" : ""}`}
+                  className="btn btn-dark w-100"
                   type="button"
-                  disabled={!bag.length || placingOrder}
+                  disabled={!bag.length}
                   onClick={handleCheckout}
                 >
-                  {placingOrder ? "Placing order..." : "Checkout"}
+                  Checkout
                 </button>
                 <p className="summary-note text-center small text-secondary mt-2 mb-0">
                   {!bag.length
