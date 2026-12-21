@@ -148,7 +148,9 @@ function Home() {
                   </button>
                   <div className="card-body d-flex flex-column">
                     <span className="product-category-tag">{product.category}</span>
-                    <h3 className="h6 fw-bold mt-1 mb-1">{product.name}</h3>
+                    <h3 className="h6 fw-bold mt-1 mb-1">
+                      <Link to={`/product/${product.id}`}>{product.name}</Link>
+                    </h3>
                     <p className="small text-secondary mb-3">{product.desc}</p>
                     <div className="d-flex align-items-center justify-content-between mt-auto gap-2">
                       <p className="product-price mb-0">&#8377;{product.price}</p>
@@ -237,7 +239,7 @@ function Home() {
                 </p>
                 <button
                   id="modal-add-btn"
-                  className="btn btn-dark w-100"
+                  className="btn btn-dark w-100 mb-2"
                   type="button"
                   onClick={() => {
                     addItemToBag(quickViewProduct);
@@ -246,6 +248,13 @@ function Home() {
                 >
                   Add to bag
                 </button>
+                <Link
+                  className="btn btn-outline w-100"
+                  to={`/product/${quickViewProduct.id}`}
+                  onClick={() => setQuickViewProduct(null)}
+                >
+                  View full details
+                </Link>
               </div>
             </div>
           </div>

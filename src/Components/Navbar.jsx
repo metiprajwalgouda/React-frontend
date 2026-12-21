@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { useBag } from "../Context/BagContext";
 
 function Navbar() {
-  const { totalCount, bagBounce } = useBag();
+  const { totalCount, bagBounce, wishlist } = useBag();
   const { pathname } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -21,6 +21,13 @@ function Navbar() {
           </Link>
 
           <div className="d-flex align-items-center gap-2 order-lg-3">
+            <NavLink
+              className="header-action-pill d-none d-md-inline-flex"
+              to="/wishlist"
+              onClick={closeMenu}
+            >
+              Saved ({wishlist.length})
+            </NavLink>
             <NavLink
               className="header-action-pill d-none d-sm-inline-flex"
               to={authPath}
@@ -67,6 +74,15 @@ function Navbar() {
               <li className="nav-item">
                 <NavLink
                   className={({ isActive }) => `nav-link${isActive ? " active" : ""}`}
+                  to="/shop"
+                  onClick={closeMenu}
+                >
+                  Shop
+                </NavLink>
+              </li>
+              <li className="nav-item">
+                <NavLink
+                  className={({ isActive }) => `nav-link${isActive ? " active" : ""}`}
                   to="/about"
                   onClick={closeMenu}
                 >
@@ -89,6 +105,15 @@ function Navbar() {
                   onClick={closeMenu}
                 >
                   FAQs
+                </NavLink>
+              </li>
+              <li className="nav-item d-md-none">
+                <NavLink
+                  className={({ isActive }) => `nav-link${isActive ? " active" : ""}`}
+                  to="/wishlist"
+                  onClick={closeMenu}
+                >
+                  Saved ({wishlist.length})
                 </NavLink>
               </li>
               <li className="nav-item d-sm-none">

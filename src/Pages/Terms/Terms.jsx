@@ -95,7 +95,13 @@ function Terms() {
               Sign in
             </Link>
           </div>
-          <p className="mt-3 mb-0">
+          <p className="mt-3 mb-0 d-flex flex-wrap gap-3">
+            <Link className="text-link" to="/privacy">
+              Privacy policy
+            </Link>
+            <Link className="text-link" to="/returns">
+              Returns &amp; warranty
+            </Link>
             <Link className="text-link" to="/contact">
               Contact support
             </Link>
