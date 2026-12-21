@@ -105,8 +105,8 @@ function FAQs() {
               </Link>
             </li>
             <li>
-              <Link className="text-link" to="/about">
-                About PopTech
+              <Link className="text-link" to="/login">
+                Sign in
               </Link>
             </li>
           </ul>

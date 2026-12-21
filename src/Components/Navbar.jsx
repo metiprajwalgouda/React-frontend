@@ -1,12 +1,16 @@
 import React, { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { useBag } from "../Context/BagContext";
 
 function Navbar() {
   const { totalCount, bagBounce } = useBag();
+  const { pathname } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
 
   const closeMenu = () => setMenuOpen(false);
+  const isLoginPage = pathname === "/login";
+  const authPath = isLoginPage ? "/signup" : "/login";
+  const authLabel = isLoginPage ? "Create account" : "Sign in";
 
   return (
     <header className="site-header sticky-top">
@@ -18,9 +22,14 @@ function Navbar() {
 
           <div className="d-flex align-items-center gap-2 order-lg-3">
             <NavLink
-              className={({ isActive }) =>
-                `header-action-pill bag-link${bagBounce ? " bag-bounce" : ""}`
-              }
+              className="header-action-pill d-none d-sm-inline-flex"
+              to={authPath}
+              onClick={closeMenu}
+            >
+              {authLabel}
+            </NavLink>
+            <NavLink
+              className={`header-action-pill bag-link${bagBounce ? " bag-bounce" : ""}`}
               to="/cart"
               onClick={closeMenu}
             >
@@ -47,9 +56,7 @@ function Navbar() {
             <ul className="navbar-nav align-items-lg-center">
               <li className="nav-item">
                 <NavLink
-                  className={({ isActive }) =>
-                    `nav-link${isActive ? " active" : ""}`
-                  }
+                  className={({ isActive }) => `nav-link${isActive ? " active" : ""}`}
                   to="/"
                   end
                   onClick={closeMenu}
@@ -59,9 +66,7 @@ function Navbar() {
               </li>
               <li className="nav-item">
                 <NavLink
-                  className={({ isActive }) =>
-                    `nav-link${isActive ? " active" : ""}`
-                  }
+                  className={({ isActive }) => `nav-link${isActive ? " active" : ""}`}
                   to="/about"
                   onClick={closeMenu}
                 >
@@ -70,9 +75,7 @@ function Navbar() {
               </li>
               <li className="nav-item">
                 <NavLink
-                  className={({ isActive }) =>
-                    `nav-link${isActive ? " active" : ""}`
-                  }
+                  className={({ isActive }) => `nav-link${isActive ? " active" : ""}`}
                   to="/contact"
                   onClick={closeMenu}
                 >
@@ -81,9 +84,7 @@ function Navbar() {
               </li>
               <li className="nav-item">
                 <NavLink
-                  className={({ isActive }) =>
-                    `nav-link${isActive ? " active" : ""}`
-                  }
+                  className={({ isActive }) => `nav-link${isActive ? " active" : ""}`}
                   to="/faqs"
                   onClick={closeMenu}
                 >
@@ -92,13 +93,11 @@ function Navbar() {
               </li>
               <li className="nav-item d-sm-none">
                 <NavLink
-                  className={({ isActive }) =>
-                    `nav-link${isActive ? " active" : ""}`
-                  }
-                  to="/cart"
+                  className={({ isActive }) => `nav-link${isActive ? " active" : ""}`}
+                  to={authPath}
                   onClick={closeMenu}
                 >
-                  Bag ({totalCount})
+                  {authLabel}
                 </NavLink>
               </li>
             </ul>

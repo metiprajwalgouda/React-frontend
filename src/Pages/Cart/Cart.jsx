@@ -115,6 +115,12 @@ function Cart() {
                       Continue shopping
                     </Link>
                   </div>
+                  <p className="small mb-0">
+                    Already have an account?{" "}
+                    <Link className="text-link" to="/login">
+                      Sign in
+                    </Link>
+                  </p>
                 </div>
               )}
             </div>

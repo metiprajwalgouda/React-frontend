@@ -5,6 +5,11 @@ import About from "../Pages/About/About";
 import Contact from "../Pages/Contact/Contact";
 import FAQs from "../Pages/FAQs/FAQs";
 import Cart from "../Pages/Cart/Cart";
+import Terms from "../Pages/Terms/Terms";
+import Login from "../Pages/Login/Login";
+import Signup from "../Pages/Signup/Signup";
+import ForgotPassword from "../Pages/ForgotPassword/ForgotPassword";
+import PasswordResetSent from "../Pages/PasswordResetSent/PasswordResetSent";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -24,6 +29,11 @@ function AppRoutes() {
         <Route path="/contact" element={<Contact />} />
         <Route path="/faqs" element={<FAQs />} />
         <Route path="/cart" element={<Cart />} />
+        <Route path="/terms" element={<Terms />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/password-reset-sent" element={<PasswordResetSent />} />
         <Route path="*" element={<Home />} />
       </Routes>
     </>

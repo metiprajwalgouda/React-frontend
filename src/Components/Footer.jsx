@@ -19,16 +19,16 @@ function Footer() {
                 <Link to="/">Home</Link>
               </li>
               <li>
-                <Link to="/about">About</Link>
+                <Link to="/faqs">FAQs</Link>
               </li>
               <li>
-                <Link to="/faqs">FAQs</Link>
+                <Link to="/terms">Terms</Link>
               </li>
               <li>
                 <Link to="/contact">Contact</Link>
               </li>
               <li>
-                <Link to="/cart">Bag</Link>
+                <Link to="/login">Sign in</Link>
               </li>
             </ul>
           </nav>
