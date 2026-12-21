@@ -2,7 +2,7 @@ import { useEffect } from "react";
 
 export function useScrollReveal() {
   useEffect(() => {
-    const targets = document.querySelectorAll(".reveal");
+    const targets = Array.from(document.querySelectorAll(".reveal"));
     if (!targets.length) return;
 
     if (!("IntersectionObserver" in window)) {
@@ -19,10 +19,18 @@ export function useScrollReveal() {
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.01, rootMargin: "0px 0px -10px 0px" }
     );
 
-    targets.forEach((el) => observer.observe(el));
+    targets.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight) {
+        el.classList.add("is-visible");
+      } else {
+        observer.observe(el);
+      }
+    });
+
     return () => observer.disconnect();
   }, []);
 }
